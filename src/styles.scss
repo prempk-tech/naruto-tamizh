@@ -1,0 +1,23 @@
+// @import "tailwindcss";
+@import "bootstrap/dist/css/bootstrap.min.css";
+
+body {
+  background: #000 !important;
+  color: #fff !important;
+}
+
+.navbar,
+.navbar * {
+  background: transparent !important;
+}
+
+.card {
+  background: transparent !important;
+  border: none !important;
+}
+
+.card-img-top {
+  border-radius: 12px;
+}
+
+

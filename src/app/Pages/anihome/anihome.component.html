@@ -1,0 +1,216 @@
+<nav class="navbar navbar-expand-lg fixed-top custome-navbar">
+  <div class="container-fluid">
+
+    <a class="navbar-brand" href="#">
+      <h1>Naruto <br> <span>Tamizh</span></h1>
+    </a>
+
+    <button class="navbar-toggler" type="button"
+      data-bs-toggle="collapse" data-bs-target="#navbarNav"
+      aria-controls="navbarNav" aria-expanded="false"
+      aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-5">
+        <li class="nav-item"><a class="nav-link active" href="#"><img src="../../../assets/nav-logos/home.png" class="nav-icon" alt="Home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#"><img src="../../../assets/nav-logos/livetv.png" class="nav-icon" alt="Home">Live TV</a></li>
+        <li class="nav-item"><a class="nav-link" href="#"><img src="../../../assets/nav-logos/movies.png" class="nav-icon" alt="Home">Movies</a></li>
+        <li class="nav-item"><a class="nav-link" href="#"><img src="../../../assets/nav-logos/shows.png" class="nav-icon" alt="Home">Shows</a></li>
+        <li class="nav-item"><a class="nav-link" href="#"><img src="../../../assets/nav-logos/genres.png" class="nav-icon" alt="Home">Genres</a></li>
+        <li class="nav-item"><a class="nav-link" href="#"><img src="../../../assets/nav-logos/watchlist.png" class="nav-icon" alt="Home">Watchlists</a></li>
+        <li class="nav-item"><a class="nav-link" href="#"><img src="../../../assets/nav-logos/search.png" class="nav-icon" alt="Home">Find</a></li>
+        <li class="nav-item"><a class="nav-link" href="#"><img src="assets/icons/home.png" class="nav-icon" alt="Home">Sign In/Sign Up</a></li>
+      </ul>
+    </div>
+
+  </div>
+</nav>
+
+<div class="dark-3">
+
+
+<section class="banner-scn">
+  <div class="ban-img">
+         <video autoplay muted loop playsinline>
+      <source src="../../../assets/banner_video.mp4" type="video/mp4" />
+    </video>
+    <div class="video-overlay"></div>
+    <div class="banner-overlay">
+      <img class="anime-logo" [src]="anime.logo" alt="Anime Logo" />
+      <p class="anime-description">
+        {{ showFullDesc ? anime.description : shortDescription }}
+      </p>
+
+      <button class="toggle-btn" (click)="showFullDesc = !showFullDesc">
+        {{ showFullDesc ? 'Show Less' : 'Show More' }}
+      </button>
+
+      <div class="banner-buttons">
+        <button class="btn-play"><i class="bi bi-play-fill"></i>Play</button>
+        <button class="btn-info"><i class="bi bi-info-circle"></i>More Info</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="newon-scn scn-padding">
+  <h2>New On Naruto Tamizh</h2>
+
+  <div class="newon-gd">
+
+    <div class="newon-cd" *ngFor="let item of newOnAnime">
+
+      <!-- CARD -->
+      <div class="card" style="width: 14.7rem;">
+        <img [src]="item.img" class="card-img-top" alt="anime poster">
+      </div>
+
+      <!-- HOVER CARD -->
+      <div class="hover-card">
+        <img class="hover-img" [src]="item.img" alt="hover poster">
+
+        <div class="hover-content">
+
+          <div class="actions">
+            <button class="play-btn"><i class="bi bi-play-fill"></i></button>
+
+            <div class="inf-act-btns">
+              <button class="icon-btn">＋</button>
+              <button class="icon-btn"><img src="../../../assets/nav-logos/info.png" alt=""></button>
+            </div>
+          </div>
+
+          <p class="episodes">{{ item.episodes }}</p>
+
+          <p class="desc">{{ item.description }}</p>
+
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<section class="your-top-scn scn-padding">
+<h2>Your Top 10</h2>
+<div class="carousel-wrapper">
+   <!-- LEFT BUTTON -->
+    <button class="nav-btn left-btn" (click)="scrollLeft()">
+      <i class="bi bi-chevron-left"></i>
+    </button>
+<div class="top-gd" #topScroll>
+  <div class="top-cd" (mousemove)="track($event)" *ngFor="let item of top10">
+      <!-- CARD -->
+      <div class="card" style="width: 14.7rem;">
+        <img [src]="item.img" class="card-img-top" alt="anime poster">
+      </div>
+
+      <!-- HOVER CARD -->
+      <div class="hover-card">
+        <img class="hover-img" [src]="item.img" alt="hover poster">
+
+        <div class="hover-content">
+
+          <div class="actions">
+            <button class="play-btn"><i class="bi bi-play-fill"></i></button>
+
+            <div class="inf-act-btns">
+              <button class="icon-btn">＋</button>
+              <button class="icon-btn"><img src="../../../assets/nav-logos/info.png" alt=""></button>
+            </div>
+          </div>
+
+          <p class="episodes">{{ item.episodes }}</p>
+
+          <p class="desc">{{ item.description }}</p>
+
+        </div>
+      </div>
+  </div>
+</div>
+<!-- RIGHT BUTTON -->
+    <button class="nav-btn right-btn" (click)="scrollRight()">
+      <i class="bi bi-chevron-right"></i>
+    </button>
+</div>
+</section>
+
+<section class="excl-col-scn">
+<h2>Exclusive Collections</h2>
+  <div class="excl-gd">
+    <div class="excl-cd" *ngFor="let item of exclList">
+        <div class="card">
+    <img [src]="item.img" class="card-img-top" alt="...">
+  </div>
+    </div>
+  </div>
+</section>
+
+<section class="blk-epi-scn">
+<div class="blk-epi-gd">
+  <div class="blk-epi-rep">
+      <h3>Romeo's Blue Skies</h3>
+      <p>Hardship. Hope. Brotherhood. Welcome to Milan.</p>
+      <div class="live-btn-space">
+<button>Watch Episode 1</button>
+      </div>
+  </div>
+    <div class="blk-epi-title">
+      <h2>MILAN <br /> AWAITS</h2>
+  </div>
+</div>
+</section>
+
+<section class="ftr-scn">
+<div class="stream-gd">
+    <div class="stream-title">
+      Available Platforms
+    </div>
+    <div class="stream-partners">
+      <div class="stream-imgs">
+      <img src="../../../assets/footer-sections/roku.png" alt="">
+      <img src="../../../assets/footer-sections/andriod.png" alt="">
+      <img src="../../../assets/footer-sections/IOS.svg" alt="">
+      <img src="../../../assets/footer-sections/LG.png" alt="">
+      <img src="../../../assets/footer-sections/VIZIO.png" alt="">
+      <img src="../../../assets/footer-sections/andriodTV.png" alt="">
+      <img src="../../../assets/footer-sections/tvOS.png" alt="">
+      <img src="../../../assets/footer-sections/googleTV.png" alt="">
+      <img src="../../../assets/footer-sections/fireTV.svg" alt="">
+      <img src="../../../assets/footer-sections/samsung.svg" alt="">
+      </div>
+    </div>
+    <div class="ftr-contents">
+      <a href="">About Us</a>
+      <a href="">Support & FAQ</a>
+      <a href="">Terms of Use</a>
+      <a href="">Privacy Policy</a>
+      <a href="">Cookie Policy</a>
+    </div>
+</div>
+<div class="social-media-gd">
+     <div class="logo">
+      <h2>Naruto <br /> <span>Tamizh</span></h2>
+     </div>
+     <div class="sm-scn">
+        <img src="../../../assets/footer-sections/social-media-icons/insta.svg" alt="">
+        <img src="../../../assets/footer-sections/social-media-icons/facebook.svg" alt="">
+        <img src="../../../assets/footer-sections/social-media-icons/youtube.svg" alt="">
+        <img src="../../../assets/footer-sections/social-media-icons/x.svg" alt="">
+        <img src="../../../assets/footer-sections/social-media-icons/pintrest.svg" alt="">
+     </div>
+     <div class="copy-rights-scn">
+      <div class="cpy-title">
+<h3>© 2025   Cineverse. All Rights Reserved</h3>
+      </div>
+      <div class="powrd-by-scn">
+          <a href="">Powered By Naruto Tamizh</a>
+      </div>
+     </div>
+</div>
+</section>
+
+</div>
